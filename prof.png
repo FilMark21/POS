@@ -1,0 +1,194 @@
+/* ===================== CLOCK ===================== */
+setInterval(() => {
+  document.getElementById("datetime").textContent =
+    new Date().toLocaleString();
+}, 1000);
+
+/* ===================== CART ===================== */
+const cart = {};
+const TAX_RATE = 0.12;
+
+function addToCart(name, price) {
+  if (!cart[name]) cart[name] = { price, qty: 0 };
+  cart[name].qty++;
+  renderCart();
+}
+
+function renderCart() {
+  const tbody = document.getElementById("cart");
+  tbody.innerHTML = "";
+  let subtotal = 0;
+
+  for (let item in cart) {
+    const { price, qty } = cart[item];
+    const total = price * qty;
+    subtotal += total;
+
+    tbody.innerHTML += `
+      <tr>
+        <td>${item}</td>
+        <td>${qty}</td>
+        <td>₱${price.toFixed(2)}</td>
+        <td>₱${total.toFixed(2)}</td>
+      </tr>
+    `;
+  }
+
+  const tax = subtotal * TAX_RATE;
+  const grand = subtotal + tax;
+
+  document.getElementById("subtotal").value = subtotal.toFixed(2);
+  document.getElementById("tax").value = tax.toFixed(2);
+  document.getElementById("total").value = grand.toFixed(2);
+}
+
+/* ===================== CALCULATOR ===================== */
+let calc = "";
+
+function appendCalc(val) {
+  calc += val;
+  document.getElementById("calcDisplay").value = calc;
+}
+
+function clearCalc() {
+  calc = "";
+  document.getElementById("calcDisplay").value = "0";
+}
+
+function calculate() {
+  try {
+    calc = eval(calc).toString();
+    document.getElementById("calcDisplay").value = calc;
+  } catch {
+    clearCalc();
+  }
+}
+
+/* ===================== STEP HISTORY ===================== */
+const stepHistory = [];
+const selections = {};
+
+/* ===================== UTILITIES ===================== */
+function hideAllOptions() {
+  document.querySelectorAll(".shirt-field").forEach(el => el.style.display = "none");
+}
+
+function setActive(btn) {
+  if (!btn) return;
+  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function saveCurrentStep() {
+  const visible = document.querySelector(".shirt-field:not([style*='none'])");
+  if (visible) stepHistory.push(visible.id);
+}
+
+function showOptions(...ids) {
+  saveCurrentStep();
+
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    // Hide sibling divs only
+    Array.from(el.parentElement.children)
+      .filter(c => c !== el && c.classList.contains("shirt-field"))
+      .forEach(sib => sib.style.display = "none");
+
+    el.style.display = "block";
+  });
+}
+
+/* ===================== PRODUCT SELECTION ===================== */
+function selectProduct(type, btn) {
+  stepHistory.length = 0;
+  stepHistory.push("productButtons");
+
+  selections.product = type;
+
+  document.querySelectorAll("#productButtons button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+
+  document.getElementById("productButtons").style.display = "none";
+  document.getElementById("productOptions").style.display = "block";
+
+  hideAllOptions();
+
+  if (type === "Screen Print") showOptions("screenPrintingSize");
+  else if (type === "Corporate Item") showOptions("corporateitem");
+  else if (type === "Digital Printing") showOptions("digitalPrintingOptions");
+  else if (type === "FullSublimation") showOptions("FullSublimationOptions");
+  else if (type === "Shirt") showOptions("ShirtsOptions");
+}
+
+/* ===================== SCREEN PRINT FLOW ===================== */
+function selectScreenSize(size, btn) {
+  selections.size = size;
+  setActive(btn);
+  showOptions("screenPrintingColor");
+}
+
+function selectScreenColor(color, btn) {
+  selections.color = color;
+  setActive(btn);
+  console.log("Screen Print:", selections);
+}
+
+/* ===================== CORPORATE ITEMS ===================== */
+function selectCorporate(type, btn) {
+  selections.corporate = type;
+  setActive(btn);
+
+  hideAllOptions();
+
+  if (type === "MUGS") showOptions("mugOptions");
+  else if (type === "TOTE BAGS") showOptions("TotebagsOptions");
+  else if (type === "ECO BAGS") showOptions("EcobagsOptions");
+  else if (type === "TUMBLER") showOptions("tumblerBagOptionsOptions");
+  else if (type === "LANYARD") showOptions("LanyardOptions"); // Fixed Lanyard
+}
+
+/* ===================== DIGITAL PRINT ===================== */
+function selectDigital(type, btn) {
+  selections.digital = type;
+  setActive(btn);
+  if (type === "Sublimation") showOptions("SublimationOptions");
+}
+
+/* ===================== GENERIC OPTION ===================== */
+function selectOption(key, value, btn) {
+  selections[key] = value || key; // fallback for single argument
+  setActive(btn);
+  console.log(selections);
+}
+
+/* ===================== LANYARD & TOTE ===================== */
+function selectLanyardType(type, btn) {
+  selections["Lanyard Type"] = type;
+  setActive(btn);
+  console.log("Lanyard selected:", selections["Lanyard Type"]);
+}
+
+function selectToteBagType(type, btn) {
+  selections["Tote Bag Type"] = type;
+  setActive(btn);
+  console.log("Tote Bag selected:", selections["Tote Bag Type"]);
+}
+
+/* ===================== STEP-BY-STEP BACK BUTTON ===================== */
+function goBack() {
+  hideAllOptions();
+
+  const lastStep = stepHistory.pop();
+
+  if (!lastStep || lastStep === "productButtons") {
+    document.getElementById("productOptions").style.display = "none";
+    document.getElementById("productButtons").style.display = "flex";
+    stepHistory.length = 0;
+    return;
+  }
+
+  const el = document.getElementById(lastStep);
+  if (el) el.style.display = "block";
+}

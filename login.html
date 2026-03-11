@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>POS System</title>
+  <link rel="stylesheet" href="/POS TRANSACTION MANAGEMENT(02-17-2026)/COPY CODE OF FINAL BOSS/stylish.css">
+</head>
+<body>
+
+<div class="pos">
+
+  <header class="header">
+    <span id="datetime"></span>
+    <strong>NERO PRINTING SERVICES AND TRADING</strong>
+  </header>
+
+  <main class="main">
+
+    <!-- CART TABLE -->
+    <section class="items">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+            
+          </tr>
+
+        </thead>
+        <tbody id="cart"></tbody>
+      </table>
+
+    </section>
+
+
+    <!-- CALCULATOR -->
+    <aside class="calculator">
+      <input id="calcDisplay" readonly value="0">
+      <div class="keys">
+        <button onclick="clearCalc()">CE</button>
+        <button onclick="appendCalc('*')">*</button>
+        <button onclick="appendCalc('/')">/</button>
+        <button onclick="appendCalc('1')">1</button>
+        <button onclick="appendCalc('2')">2</button>
+        <button onclick="appendCalc('3')">3</button>
+        <button onclick="appendCalc('+')">+</button>
+        <button onclick="appendCalc('4')">4</button>
+        <button onclick="appendCalc('5')">5</button>
+        <button onclick="appendCalc('6')">6</button>
+        <button onclick="appendCalc('-')">-</button>
+        <button onclick="appendCalc('7')">7</button>
+        <button onclick="appendCalc('8')">8</button>
+        <button onclick="appendCalc('9')">9</button>
+        <button onclick="calculate()">=</button>
+        <button class="zero" onclick="appendCalc('0')">0</button>
+        <button onclick="appendCalc('.')">.</button>
+      </div>
+    </aside>
+  </main>
+
+
+       <!--Submit button-->
+        <div class="submit" id="submit">
+          <button>Submit Order</button>
+        </div>
+        <!--Back button-->
+       <div class="back" id="back">
+        <button onclick="goBack()">Back</button>
+      </div>
+
+  <!-- TOTAL DISPLAY -->
+  <section class="totals-display">
+    <div class="total-box">
+      <label>Subtotal</label>
+      <input id="subtotal" value="0.00" readonly>
+    </div>
+    <div class="total-box">
+      <label>Tax (12%)</label>
+      <input id="tax" value="0.00" readonly>
+    </div>
+    <div class="total-box total">
+      <label>Total</label>
+      <input id="total" value="0.00" readonly>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <footer class="products" id="productButtons">
+    <button onclick="selectProduct('Screen Print')">Screen Print</button>
+    <button onclick="selectProduct('Corporate Item')">Corporate Item</button>
+    <button onclick="selectProduct('Digital Printing')">Digital Printing</button>
+    <button onclick="selectProduct('Shirt')">Shirt</button>
+    <button onclick="selectProduct('FullSublimation')">FullSublimation</button>
+  </footer>
+
+  <!-- OPTIONS (hidden by default) -->
+  <section class="details" id="productOptions" style="display:none;">
+
+    <!-- SCREEN PRINT -->
+    <div class="shirt-field" id="screenPrintingSize">
+      <label>Screen Printing Size</label>
+      <div class="option-buttons">
+        <button onclick="selectScreenSize('Logo', this)">Logo</button>
+        <button onclick="selectScreenSize('A4', this)">A4</button>
+        <button onclick="selectScreenSize('A3', this)">A3</button>
+      </div>
+    </div>
+
+        <!-- CORPORATE -->
+    <div class="shirt-field" id="corporateitem">
+      <label>Corporate Item</label>
+      <div class="option-buttons">
+        <button onclick="selectCorporate('MUGS', this)">MUGS</button>
+        <button onclick="selectCorporate('TOTE BAGS', this)">TOTE BAGS</button>
+        <button onclick="selectCorporate('ECO BAGS', this)">ECO BAGS</button>
+        <button onclick="selectCorporate('LANYARD', this)">LANYARD</button>
+        <button onclick="selectCorporate('UMBRELLA', this)">UMBRELLA</button>
+        <button onclick="selectCorporate('TUMBLER', this)">TUMBLER</button>
+        <button onclick="selectCorporate('BUTTON PIN', this)">BUTTON PIN</button>
+        <button onclick="selectCorporate('FOLDING FAN', this)">FOLDING FAN</button>
+        <button onclick="selectCorporate('INSERT BALLPEN', this)">INSERT BALLPEN</button>
+        <button onclick="selectCorporate('MOUSE PAD', this)">MOUSE PAD</button>
+        <button onclick="selectCorporate('PVC ID', this)">PVC ID</button>
+        <button onclick="selectCorporate('REF MAGNET CARD', this)">REF MAGNET CARD</button>
+        <button onclick="selectCorporate('REF CIRCLE', this)">REF CIRCLE</button>
+        <button onclick="selectCorporate('RETRACTABLE REEL', this)">RETRACTABLE REEL</button>
+        <button onclick="selectCorporate('SILICON ID PROTECTOR', this)">SILICON ID PROTECTOR</button>
+      </div>
+    </div>
+
+
+
+    <!-- DIGITAL PRINT -->
+    <div class="shirt-field" id="digitalPrintingOptions">
+      <label>Digital Print Type</label>
+      <div class="option-buttons">
+        <button onclick="selectDigital('Sublimation', this)">Sublimation</button>
+        <button onclick="selectDigital('DTF', this)">DTF</button>
+      </div>
+    </div>
+
+
+
+               <!--Shirts-->
+            <div class="shirt-field" id="ShirtsOptions">
+             <label>Shirts Type</label>
+              <div class="option-buttons">
+                   <button onclick="selectDigital('Plain Shirt', this)">Plain Shirt</button>
+                   <button onclick="selectDigital('Colored Shirt', this)">Colored Shirt</button> 
+               </div>
+          </div>
+
+
+
+           <!--Full Sublimation-->
+          <div class="shirt-field" id="FullSublimationOptions">
+             <label>Full Sublimation Type</label>
+              <div class="option-buttons">
+                   <button onclick="selectDigital('Sleeveless', this)">Sleeveless</button>
+                   <button onclick="selectDigital('T-Shirt R Neck', this)">T-Shirt R Neck</button>
+                   <button onclick="selectDigital('T-Shirt V Nec', this)">T-Shirt V Nec</button>
+                   <button onclick="selectDigital('Long Sleeve', this)">Long Sleeve</button>
+                   <button onclick="selectDigital('Polo Zipper', this)">Polo Zipper</button>
+                   <button onclick="selectDigital('Polo Button', this)">Polo Button</button>
+                   <button onclick="selectDigital('Shorts', this)">Shorts</button>
+                   <button onclick="selectDigital('Hoodie Plain', this)">Hoodie Plain</button>
+                   <button onclick="selectDigital('Hoodie Zipper', this)">Hoodie Zipper</button>
+                   <button onclick="selectDigital('Unix Jacket', this)">Unix Jacket</button>
+               </div>
+          </div>
+
+
+
+    
+    <div class="shirt-field" id="screenPrintingColor">
+      <label>Print Color</label>
+      <div class="option-buttons">
+        <button onclick="selectScreenColor('1 Color', this)">1 Color</button>
+        <button onclick="selectScreenColor('2 Colors', this)">2 Colors</button>
+        <button onclick="selectScreenColor('3 Colors', this)">3 Colors</button>
+        <button onclick="selectScreenColor('4 Colors', this)">4 Colors</button>
+        <button onclick="selectScreenColor('5 Colors', this)">5 Colors</button>
+        <button onclick="selectScreenColor('CMYK', this)">CMYK</button>
+      </div>
+    </div>
+
+
+
+
+    <!-- FOR MUG TYPE OPTION-->
+    <div class="shirt-field" id="mugOptions">
+      <label>Mug Type</label>
+      <div class="option-buttons">
+        <button onclick="selectOption('Plain Mug', this)">Plain Mug</button>
+        <button onclick="selectOption('Inner Colored Mug', this)">Magic</button>
+        <button onclick="selectOption('Magic Mug', this)">Magic Mug(Plain Handle)</button>
+        <button onclick="selectOption('Magic Mug', this)">Magic Mug(Heart Handle)</button>
+        <button onclick="selectOption('Transparent Mug', this)">Transparent Mug</button>
+        <button onclick="selectOption('Gold Mug', this)">Gold Mug</button>
+        <button onclick="selectOption('Silver Mug', this)">Silver Mug</button>
+
+      </div>
+    </div>
+
+
+      <!-- TOTE BAGS OPTIONS -->
+      <div class="shirt-field" id="TotebagsOptions">
+        <label>Tote Bag Type</label>
+        <div class="option-buttons">
+        <button onclick="selectOption('Tote Bag Type','Canvas', this)">Canvas</button>
+        <button onclick="selectOption('Tote Bag Type','Katrina', this)">Katrina</button>
+
+        </div>
+      </div>
+
+    <!-- ECO BAGS OPTION-->
+     <div class="shirt-field" id="EcobagsOptions">
+      <label>Eco Bag Type</label>
+      <div class="option-buttons">
+      <button onclick="selectOption('Large 3X14X17', this)">Large 3X14X17</button>
+      <button onclick="selectOption('Large 14X18', this)">Large 14X18</button>
+      <button onclick="selectOption('Medium 3X13X15', this)">Medium 3X13X1</button>
+      <button onclick="selectOption('Medium 12X15', this)">Medium 12X15</button>
+      <button onclick="selectOption('Small 3X10X12', this)">Small 3X10X12</button>
+      <button onclick="selectOption('Small 10X13', this)">Small 10X13</button>
+    </div>
+
+
+
+           <!-- LANYARD OPTION -->
+      <div class="shirt-field" id="LanyardOptions">
+        <label>Lanyard Type</label>
+        <div class="option-buttons">
+          <button onclick="selectLanyardType('1 inch No Siderelease', this)">1 inch No Siderelease</button>
+          <button onclick="selectLanyardType('1 inch', this)">1 inch</button>
+          <button onclick="selectLanyardType('3/4 inch', this)">3/4 inch</button>
+          <button onclick="selectLanyardType('3/4 inch No Siderelease', this)">3/4 inch No Siderelease</button>
+        </div>
+      </div>
+
+
+     <!-- TUMBLER OPTION -->
+      <div class="shirt-field" id="tumblerBagOptionsOptions">
+            <label>tumblerBagOptions Type</label>
+            <div class="option-buttons">
+              <button onclick="selectOption('Kiddie Starbucks', this)">Kiddie Starbucks</button>
+              <button onclick="selectOption('Kiddie Tumbler', this)">Kiddie Tumbler</button>
+              <button onclick="selectOption('Starbucks', this)">Starbucks</button>
+              <button onclick="selectOption('Tumbler', this)">Magic</button>
+            </div>
+      </div>
+
+      
+          <!-- SUBLIMATION OPTION -->
+           <div class="shirt-field" id="SublimationOptions">
+              <label>Sublimation Type</label>
+              <div class="option-buttons">
+                  <button onclick="selectDigital('Face Mask(Sub)', this)">Face Mask(Sub)</button>
+                  <button onclick="selectDigital('Logo', this)">Logo</button>
+                  <button onclick="selectDigital('A4', this)">A4</button>
+                  <button onclick="selectDigital('A3', this)">A3</button>
+                  <button onclick="selectDigital('11X36', this)">11X36</button>
+                  <button onclick="selectDigital('15X24', this)">15X24</button>
+                  <button onclick="selectDigital('24X36', this)">24X36</button>
+               </div>
+          </div>
+
+
+          
+
+
+             <!--PLAIN SHIRT OPTION-->
+           <div class="shirt-field" id="PlainShirtOptions">
+             <label>Plain Shirt Type</label>
+              <div class="option-buttons">
+                   <button onclick="selectDigital('Round Neck White', this)">Round Neck White</button>
+                   <button onclick="selectDigital('Polo Shirt White', this)">Polo Shirt White</button> 
+                   <button onclick="selectDigital('Activdri Type', this)">Activdri Type</button>
+                   <button onclick="selectDigital('Drifit Polo', this)">Drifit Polo</button> 
+                   <button onclick="selectDigital('Drifit R neck', this)">Round Neck White</button>
+                   <button onclick="selectDigital('Longsleeve', this)">Longsleeve</button> 
+                   <button onclick="selectDigital('Polo Shirt Gransler', this)">Polo Shirt Gransler</button>
+                   <button onclick="selectDigital('Polo Shirt Line', this)">Polo Shirt Line</button> 
+               </div>
+            </div>
+
+            <!--COLORED SHIRT OPTION-->
+            <div class="shirt-field" id="ColoredShirtOptions">
+             <label>Colored Shirt Type</label>
+              <div class="option-buttons">
+                   <button onclick="selectDigital('Round Neck White', this)">Round Neck White</button>
+                   <button onclick="selectDigital('Polo Shirt White', this)">Polo Shirt White</button> 
+                   <button onclick="selectDigital('Activdri Type', this)">Activdri Type</button>
+                   <button onclick="selectDigital('Drifit Polo', this)">Drifit Polo</button> 
+                   <button onclick="selectDigital('Drifit R neck', this)">Round Neck White</button>
+                   <button onclick="selectDigital('Longsleeve', this)">Longsleeve</button> 
+                   <button onclick="selectDigital('Polo Shirt Gransler', this)">Polo Shirt Gransler</button>
+                   <button onclick="selectDigital('Polo Shirt Line', this)">Polo Shirt Line</button> 
+               </div>
+            </div>
+   
+  </section>
+</div>
+
+
+<script src="/POS TRANSACTION MANAGEMENT(02-17-2026)/COPY CODE OF FINAL BOSS/wew.js"></script>
+</body>
+</html>

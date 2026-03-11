@@ -1,0 +1,829 @@
+/*======================IDENTIFIER==================*/
+const quantity = document.getElementById("calcDisplay"); //Quantity Input
+const Submit = document.getElementById("submit"); //Submit To table 
+const btnservices = document.getElementById("btnservice"); //Button For Services Fee
+const btnPercentage = document.getElementById("btntax"); // Tax Button
+const servicefee = document.getElementById("Fee");// display of service fee
+const discountpercent = document.getElementById("discount"); // display of discount
+const taxpercentage = document.getElementById("tax"); // display of tax
+const overTotal = document.getElementById("overalltotal"); // display of over all total
+//discount button
+// const BronzeBtn = document.getElementById("BronzeBtn"); //Button for Discount
+// const SilverBtn = document.getElementById("SilverBtn"); //Button for Discount
+// const GoldBtn = document.getElementById("GoldBtn"); //Button for Discount
+// const PlatinumBtn = document.getElementById("PlatinumBtn"); //Button for Discount
+//OrderType Selection
+const btnScreenPrint = document.getElementById("ScreenPrinting"); 
+const btnCorporateItem = document.getElementById("CorporateItem");
+const btnDigitalPrinting = document.getElementById("DigitalPrinting");
+const btnShirt = document.getElementById("Shirt");
+const btnFullSublimation = document.getElementById("FullSublimation");
+//Product Selection
+const btnMugs = document.getElementById("btnMugs");
+const btnToteBags = document.getElementById("btnToteBags");
+const btnEcoBags = document.getElementById("btnEcoBags");
+const btnLanyard = document.getElementById("btnLanyard");
+const btnUmbrella = document.getElementById("btnUmbrella");
+const btnTumbler = document.getElementById("btnTumbler");
+const btnButtonPin = document.getElementById("btnButtonPin");
+const btnFoldingFan = document.getElementById("btnFoldingFan");
+const btnInsertBallpen = document.getElementById("btnInsertBallpen");
+const btnMousePad = document.getElementById("btnMousePad");
+const btnPVCID = document.getElementById("btnPVCID");
+const btnRefMagnetCard = document.getElementById("btnRefMagnetCard");
+const btnRefMagnetCircle = document.getElementById("btnRefMagnetCircle");
+const btnRetractableReel = document.getElementById("btnRetractableReel");
+const btnSiliconIdProtector = document.getElementById("btnSiliconIdProtector");
+const btnSublimation = document.getElementById("btnSublimation");
+const btnDTF = document.getElementById("btnDTF");
+const btnPlainShirt = document.getElementById("btnPlainShirt");
+const btnColoredShirt = document.getElementById("btnColoredShirt");
+//MUG TYPE
+const btnPlainMugs = document.getElementById("btnPlainMugs");
+const btnInnerColoredMugs = document.getElementById("btnInnerColoredMugs");
+const btnMagicPlainHandleMugs = document.getElementById("btnMagicPlainHandleMugs");
+const btnMagicHeartHandleMugs = document.getElementById("btnMagicHeartHandleMugs");
+const btnTransparentMugs = document.getElementById("btnTransparentMugs");
+const btnGoldMugs = document.getElementById("btnGoldMugs");
+const btnSilverMugs = document.getElementById("btnSilverMugs");
+//TOTE, STRING TYPE
+const btnToteCanvas = document.getElementById("btnToteCanvas");
+const btnToteKatrina = document.getElementById("btnToteKatrina");
+//LANYARD TYPE
+const btnLanyard1inchNoSiderelease = document.getElementById("btn1inchNoSiderelease");
+const btnLanyard1inch = document.getElementById("btn1inch");
+const btnLanyard34inch = document.getElementById("btn3/4inch");
+const btnLanyard34inchNoSiderelease = document.getElementById("btn3/4inchNoSiderelease");
+//UMBRELLA TYPE
+const btnJHandleUmbrella = document.getElementById("btnJHandle");
+const btnGolfHandleUmbrella = document.getElementById("btnGolfHandleUmbrella");
+const btnFoldingUmbrella = document.getElementById("btnFoldingUmbrella");
+//TUMBLER TYPE
+const btnTumblerTumbler = document.getElementById("btnTumblerTumbler");
+const btnTumblerStarbucks = document.getElementById("btnTumblerStarbucks");
+const btnTumblerKiddieTumbler = document.getElementById("btnTumblerKiddieTumbler");
+const btnTumblerKiddieStarbucks = document.getElementById("btnTumblerKiddieStarbucks");
+//Sublimation Size
+const btnFaceMask = document.getElementById("btnFaceMask");
+const btnSubLogo = document.getElementById("btnSubLogo");
+const btnSubA4 = document.getElementById("btnSubA4");
+const btnSubA3 = document.getElementById("btnSubA3");
+const btnSub11X36 = document.getElementById("btnSub11X36");
+const btnSub15X24 = document.getElementById("btnSub15X24");
+const btnSub24X36 = document.getElementById("btnSub24X36");
+//DTF Size
+const btnDTFLogo = document.getElementById("btnDTFLogo");
+const btnDTFA4 = document.getElementById("btnDTFA4");
+const btnDTFA3 = document.getElementById("btnDTFA3");
+const btnDTF15x24 = document.getElementById("btnDTF15x24");
+const btnDTF11x36 = document.getElementById("btnDTF11x36");
+const btnDTF22x36 = document.getElementById("btnDTF22x36");
+//Shirt Type
+const btnPSRoundNeck = document.getElementById("btnPSRoundNeck");
+const btnPSPoloShirt = document.getElementById("btnPSPoloShirt");
+const btnPSActivdriType = document.getElementById("btnPSActivdriType");
+const btnPSDrifitPolo = document.getElementById("btnPSDrifitPolo");
+const btnPSDrifitRneck = document.getElementById("btnPSDrifitRneck");
+const btnPSLongsleeve = document.getElementById("btnPSLongsleeve");
+const btnPSPoloShirtGransler = document.getElementById("btnPSPoloShirtGransler");
+const btnPSPoloShirtLine = document.getElementById("btnPSPoloShirtLine");
+//Full Sublimation Type
+const btnFSSleeveless = document.getElementById("btnSleeveless");
+const btnFSTShirtRNeck = document.getElementById("btnTShirtRNeck");
+const btnFSTShirtVNec = document.getElementById("btnTShirtVNec");
+const btnFSLongSleeve = document.getElementById("btnLongSleeve");
+const btnFSPoloZipper = document.getElementById("btnPoloZipper");
+const btnFSPoloButton = document.getElementById("btnPoloButton");
+const btnFSShorts = document.getElementById("btnShorts");
+const btnFSHoodiePlain = document.getElementById("btnHoodiePlain");
+const btnFSHoodieZipper = document.getElementById("btnHoodieZipper");
+const btnFSUnixJacket = document.getElementById("btnUnixJacket");
+//Size Selection
+const SPLogo = document.getElementById("SPLogo");
+const SPA4 = document.getElementById("SPA4");
+const SPA3 = document.getElementById("SPA3");
+const btnLarge3X14X17 = document.getElementById("btnLarge3X14X17");
+const btnLarge14X18 = document.getElementById("btnLarge14X18");
+const btnMedium3X13X15 = document.getElementById("btnMedium3X13X15");
+const btnMedium12X15 = document.getElementById("btnMedium12X15");
+const btnSmall3X10X12 = document.getElementById("btnSmall3X10X12");
+const btnSmall10X13 = document.getElementById("btnSmall10X13");
+//ScreeSnPrinting Color Selection
+const ScreenPrintColor1 = document.getElementById("ScreenPrintColor1");
+const ScreenPrintColor2 = document.getElementById("ScreenPrintColor2");
+const ScreenPrintColor3 = document.getElementById("ScreenPrintColor3");
+const ScreenPrintColor4 = document.getElementById("ScreenPrintColor4");
+const ScreenPrintColor5 = document.getElementById("ScreenPrintColor5");
+const ScreenPrintColorCMYK = document.getElementById("ScreenPrintColorCMYK");
+//Table
+const orderTableBody = document.querySelector("#OrderItem tbody");
+const RemoveItemName = document.getElementById("ItemName");
+//Number
+const ChangeSubtotal = document.getElementById("subtotal");
+//Universal Identified
+let orderType = "";
+let productType = "";
+let TypeOfProductType = "";
+let ProductSize = "";
+let ProductColor = "";
+let totalprice = 0;
+let subtotal = 0;
+let SubTotFee = 0;
+let SubTotFeeDis = 0;
+let SubTotFeeDisTax = 0;
+let serfee = 0;
+
+
+/* ===================== CLOCK ===================== */
+setInterval(() => {
+  document.getElementById("datetime").textContent =
+    new Date().toLocaleString();
+}, 1000);
+
+
+/* ===================== CART ===================== */
+const cart = {};
+const TAX_RATE = 0.12;
+
+function addToCart(name, price) {
+  if (!cart[name]) cart[name] = { price, qty: 0 };
+  cart[name].qty++;
+  renderCart();
+}
+
+
+function renderCart() {
+  const tbody = document.getElementById("cart");
+  tbody.innerHTML = "";
+  let subtotal = 0;
+
+  for (let item in cart) {
+    const { price, qty } = cart[item];
+    const total = price * qty;
+    subtotal += total;
+
+    // Add row with remove button
+    tbody.innerHTML += `
+      <tr>
+
+        <td>${item}</td>
+        <td>${qty}</td>
+        <td>₱${price.toFixed(2)}</td>
+        <td>₱${total.toFixed(2)}</td>
+      </tr>
+    `;
+  }}
+
+
+
+/* ===================== CALCULATOR ===================== */
+let calc = "";
+
+function appendCalc(val) {
+  calc += val;
+  document.getElementById("calcDisplay").value = calc;
+}
+
+function clearCalc() {
+  calc = "";
+  document.getElementById("calcDisplay").value = "0";
+}
+
+function calculate() {
+  try {
+    calc = eval(calc).toString();
+    document.getElementById("calcDisplay").value = calc;
+  } catch {
+    clearCalc();
+  }
+}
+
+/* ===================== STEP HISTORY ===================== */
+const stepHistory = [];
+const selections = {};
+
+/* ===================== UTILITIES ===================== */
+function hideAllOptions() {
+  document.querySelectorAll(".shirt-field").forEach(el => el.style.display = "none");
+}
+
+function setActive(btn) {
+  if (!btn) return;
+  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function saveCurrentStep() {
+  const visible = document.querySelector(".shirt-field:not([style*='none'])");
+  if (visible) stepHistory.push(visible.id);
+}
+
+function showOptions(...ids) {
+  saveCurrentStep();
+
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    el.style.display = "block";
+  });
+}
+
+/* ===================== PRODUCT SELECTION ===================== */
+function selectProduct(type, btn) {
+  selections.product = type;
+
+  document.querySelectorAll("#productButtons button")
+    .forEach(b => b.classList.remove("active"));
+
+  if (btn) btn.classList.add("active");
+
+  hideAllOptions();
+
+  if (type === "Screen Print") showOptions("screenPrintingSize");
+  else if (type === "Corporate Item") showOptions("corporateitem");
+  else if (type === "Digital Printing") showOptions("digitalPrintingOptions");
+  else if (type === "FullSublimation") showOptions("FullSublimationOptions");
+  else if (type === "Shirt") showOptions("ShirtsOptions");
+}
+
+
+
+/* ===================== SCREEN PRINT FLOW ===================== */
+function selectScreenSize(size, btn) {
+  selections.size = size;
+  setActive(btn);
+
+  // Hide size selection
+  document.getElementById("screenPrintingSize").style.display = "none";
+
+  // Show color selection
+  document.getElementById("screenPrintingColor").style.display = "block";
+
+  // Save step for Back button
+  stepHistory.push("screenPrintingSize");
+}
+
+/* =====================DIGITAL PRINTING FLOW ===================== */
+function selectDigital(size,btn){
+  selections.size = size;
+  setActive(btn)
+
+  // Hide size selection
+  document.getElementById("digitalPrintingOptions").style.display = "none";
+
+  // Show color selection
+  document.getElementById("SublimationOptions").style.display = "block";
+
+  // Save step for Back button
+  stepHistory.push("digitalPrintingOptions");
+}
+
+function selectDTF(size,btn){
+  selections.size = size;
+  setActive(btn)
+
+  // Hide size selection
+  document.getElementById("digitalPrintingOptions").style.display = "none";
+
+  // Show color selection
+  document.getElementById("DTFitem").style.display = "block";
+
+  // Save step for Back button
+  stepHistory.push("digitalPrintingOptions");
+}
+
+
+/* ===================== CORPORATE ITEMS ===================== */
+function selectCorporate(type, btn) {
+  selections.corporate = type;
+  setActive(btn);
+
+  // Always hide all other options first to avoid duplicates
+  hideAllOptions();
+
+  // Show mug options only if MUGS is selected, else show the corporateitem div again
+  if (type === "MUGS") {
+    // Hide corporateitem options, show mugOptions only
+    document.getElementById("corporateitem").style.display = "none";
+    document.getElementById("mugOptions").style.display = "block";
+  } else if (type === "TOTE BAGS") {
+    document.getElementById("corporateitem").style.display = "none";
+    document.getElementById("TotebagsOptions").style.display = "block";
+  } else if (type === "ECO BAGS") {
+    document.getElementById("corporateitem").style.display = "none";
+    document.getElementById("EcobagsOptions").style.display = "block";
+  } else if (type === "TUMBLER") {
+    document.getElementById("corporateitem").style.display = "none";
+    document.getElementById("tumblerBagOptionsOptions").style.display = "block";
+  } else if (type === "LANYARD") {
+    document.getElementById("corporateitem").style.display = "none";
+    document.getElementById("lanyardoptions").style.display = "block";
+  } else if (type === "UMBRELLA") {
+    document.getElementById("corporateitem").style.display = "none";
+    document.getElementById("UmbrellaOptions").style.display = "block";
+  } else {
+    // Default case: just show corporateitem
+    document.getElementById("corporateitem").style.display = "block";
+  }
+
+  stepHistory.push("corporateitem");
+
+}
+
+
+/* ===================== FULL SUB ===================== */
+function selectFullSub(type, btn) {
+  selections.type = type;
+  setActive(btn);
+  document.getElementById("FullSublimationOptions").style.display = "none";
+  document.getElementById("FullSublimationOptions").style.display = "block";
+  
+  stepHistory.push("productButtons")
+}
+
+/* ===================== GENERIC OPTION ===================== */
+function selectOption(key, value, btn) {
+  selections[key] = value || key; // fallback for single argument
+  setActive(btn);
+  console.log(selections);
+}
+
+/* ===================== LANYARD  ===================== */
+function selectLanyardType(type, btn) {
+  selections["Lanyard Type"] = type;
+  setActive(btn);
+  console.log("Lanyard selected:", selections["Lanyard Type"]);
+}
+
+
+function selectToteBagType(type, btn) {
+  selections["Tote Bag Type"] = type;
+  setActive(btn);
+  console.log("Tote Bag selected:", selections["Tote Bag Type"]);
+}
+
+/* ===================== LANYARD & TOTE ===================== */
+function selectShirtType(type, btn) {
+  selections["Shirt Type"] = type;
+  setActive(btn);
+  console.log("Shirt selected:", selections["Shirt Type"]);
+}
+/* ===================== DIGITAL PRINTING OPTION ===================== */
+function selectShirt(size, btn) {
+  selections.Shirt = size;
+  setActive(btn);
+
+  document.getElementById("ShirtsOptions").style.display = "none";
+
+  document.getElementById("ColoredShirtOptions").style.display = "block";
+  // Save step for Back button
+  stepHistory.push("ShirtsOptions");
+}
+
+
+
+/* ===================== STEP-BY-STEP BACK BUTTON ===================== */
+function goBack() {
+  hideAllOptions();
+
+  const lastStep = stepHistory.pop();
+
+  if (!lastStep || lastStep === "productButtons") {
+    document.getElementById("productOptions").style.display = "none";
+    document.getElementById("productButtons").style.display = "flex";
+    stepHistory.length = 0;
+    return;
+  }
+
+  const el = document.getElementById(lastStep);
+  if (el) el.style.display = "block";
+}
+
+//remove cart
+function attachRemoveEvents() {
+    document.querySelectorAll(".remove-btn").forEach(btn => {
+      btn.onclick = function () {
+        this.closest("tr").remove();
+        changetotal();
+      };
+    });
+
+}
+attachRemoveEvents();
+
+/*=========================Functions Price & Calculation==========================*/
+//Change Order Type
+btnScreenPrint.addEventListener('click', () => {orderType = "Screen Printing";});
+btnCorporateItem.addEventListener('click', () => {orderType = "Corporate Items";});
+btnDigitalPrinting.addEventListener('click', () => {orderType = "Digital Printing";});
+btnShirt.addEventListener('click', () => {orderType = "Items-Shirt";});
+btnFullSublimation.addEventListener('click', () => {orderType = "Full Sublimation";});
+
+/*================================= PRODUCTS SIZES =================================*/
+//Screen Printing Size
+SPLogo.addEventListener('click', () => {ProductSize = "LOGO";});
+SPA4.addEventListener('click', () => {ProductSize = "A4";});
+SPA3.addEventListener('click', () => {ProductSize = "A3";});
+//ECO Bag Size
+btnLarge3X14X17.addEventListener('click', () => {ProductSize = "LARGE3X14X17";});
+btnLarge14X18.addEventListener('click', () => {ProductSize = "DYECUTLARGE14X18";});
+btnMedium3X13X15.addEventListener('click', () => {ProductSize = "MEDIUM3X13X15";});
+btnMedium12X15.addEventListener('click', () => {ProductSize = "DYECUTMEDIUM12X15";});
+btnSmall3X10X12.addEventListener('click', () => {ProductSize = "SMALL3X10X12";});
+btnSmall10X13.addEventListener('click', () => {ProductSize = "DYECUTSMALL10X13";});
+//Lanyard Sizse
+btnLanyard1inch.addEventListener('click', () => {ProductSize = "1inch"});
+btnLanyard1inchNoSiderelease.addEventListener('click', () => {ProductSize = "1inch"});
+btnLanyard34inch.addEventListener('click', () => {ProductSize = "3/4inch"});
+btnLanyard34inchNoSiderelease.addEventListener('click', () => {ProductSize = "3/4inch"});
+//Digital Size
+btnFaceMask.addEventListener('click', () => {ProductSize = "FaceMask"});
+btnSubLogo.addEventListener('click', () => {ProductSize = "LOGO"});
+btnSubA4.addEventListener('click', () => {ProductSize = "A4"});
+btnSubA3.addEventListener('click', () => {ProductSize = "A3"});
+btnSub11X36.addEventListener('click', () => {ProductSize = "11x36"});
+btnSub15X24.addEventListener('click', () => {ProductSize = "15x24"});
+btnSub24X36.addEventListener('click', () => {ProductSize = "24x36"});
+btnDTFLogo.addEventListener('click', () => {ProductSize = "LOGO"});
+btnDTFA4.addEventListener('click', () => {ProductSize = "A4"});
+btnDTFA3.addEventListener('click', () => {ProductSize = "A3"});
+btnDTF11x36.addEventListener('click', () => {ProductSize = "11x36"});
+btnDTF15x24.addEventListener('click', () => {ProductSize = "15x24"});
+btnDTF22x36.addEventListener('click', () => {ProductSize = "22x36"});
+
+/*================================= PRODUCTS =================================*/
+//Corporate Type
+btnMugs.addEventListener('click', () => {productType = "MUGS"});
+btnToteBags.addEventListener('click', () => {productType = "TOTE BAGS"});
+btnEcoBags.addEventListener('click', () => {productType = "ECO BAGS"});
+btnLanyard.addEventListener('click', () => {productType = "LANYARD"});
+btnUmbrella.addEventListener('click', () => {productType = "UMBRELLA"});
+btnTumbler.addEventListener('click', () => {productType = "TUMBLER"});
+btnButtonPin.addEventListener('click', () => {productType = "BUTTON PIN"});
+btnFoldingFan.addEventListener('click', () => {productType = "FOLDINGFAN"});
+btnInsertBallpen.addEventListener('click', () => {productType = "INSERT BALLPEN"});
+btnMousePad.addEventListener('click', () => {productType = "MOUSE PAD"});
+btnPVCID.addEventListener('click', () => {productType = "PVCID"});
+btnRefMagnetCard.addEventListener('click', () => {productType = "MAGNETIC REF SUBLIMATION"});
+btnRefMagnetCircle.addEventListener('click', () => {productType = "MAGNETIC REF SUBLIMATION"});
+btnRetractableReel.addEventListener('click', () => {productType = "RETRACTABLEREEL"});
+btnSiliconIdProtector.addEventListener('click', () => {productType = "SILICONIDPROTECTOR"});
+//Digital Printing Type
+btnSublimation.addEventListener('click', () => {productType = "SUBLIMATION"});
+btnDTF.addEventListener('click', () => {productType = "DirectToFilm"});
+//Shirt Type
+btnPSRoundNeck.addEventListener('click', () => {productType = "RoundNeckShirt"});
+btnPSPoloShirt.addEventListener('click', () => {productType = "VNeckShirt"});
+btnPSLongsleeve.addEventListener('click', () => {productType = "LongSleeveShirt"});
+btnPSPoloShirtGransler.addEventListener('click', () => {productType = "PoloShirtGransler"});
+btnPSPoloShirtLine.addEventListener('click', () => {productType = "PoloShirtLine"});
+btnPSDrifitRneck.addEventListener('click', () => {productType = "DriFitRNeck"});
+btnPSDrifitPolo.addEventListener('click', () => {productType = "DriFitPolo"});
+btnPSActivdriType.addEventListener('click', () => {productType = "ActivDri"});
+//Full Sublimation Type
+btnFSSleeveless.addEventListener('click', () => {productType = "Sleeveless"});
+btnFSTShirtRNeck.addEventListener('click', () => {productType = "TShirt"});
+btnFSTShirtVNec.addEventListener('click', () => {productType = "TShirt"});
+btnFSLongSleeve.addEventListener('click', () => {productType = "LongSleeve"});
+btnFSPoloZipper.addEventListener('click', () => {productType = "PoloShirtZipper"});
+btnFSPoloButton.addEventListener('click', () => {productType = "PoloShirtButton"});
+btnFSShorts.addEventListener('click', () => {productType = "Short"});
+btnFSHoodiePlain.addEventListener('click', () => {productType = "HoodiePlain"});
+btnFSHoodieZipper.addEventListener('click', () => {productType = "HoodieZipper"});
+btnFSUnixJacket.addEventListener('click', () => {productType = "UnixJacket"});
+
+/*================================= PRODUCT TYPE =================================*/
+//Mug Type
+btnPlainMugs.addEventListener('click', () => {TypeOfProductType = "Plain Mug"});
+btnInnerColoredMugs.addEventListener('click', () => {TypeOfProductType = "INNER COLORED MUGS"});
+btnMagicPlainHandleMugs.addEventListener('click', () => {TypeOfProductType = "MAGIC MUG (PLAIN HANDLE)"});
+btnMagicHeartHandleMugs.addEventListener('click', () => {TypeOfProductType = "MAGIC MUG (HEART HANDLE)"});
+btnTransparentMugs.addEventListener('click', () => {TypeOfProductType = "TRANSPARENT MUG"});
+btnGoldMugs.addEventListener('click', () => {TypeOfProductType = "GOLD MUGS"});
+btnSilverMugs.addEventListener('click', () => {TypeOfProductType = "SILVER MUG"});
+//Tote Bag Type
+btnToteCanvas.addEventListener('click', () => {TypeOfProductType = "CANVAS"});
+btnToteKatrina.addEventListener('click', () => {TypeOfProductType = "KATRINA"});
+//Lanyard Type
+btnLanyard1inch.addEventListener('click', () => {TypeOfProductType = "SideRelease"});
+btnLanyard1inchNoSiderelease.addEventListener('click', () => {TypeOfProductType = "No SideRelease"});
+btnLanyard34inch.addEventListener('click', () => {TypeOfProductType = "SideRelease"});
+btnLanyard34inchNoSiderelease.addEventListener('click', () => {TypeOfProductType = "No SideRelease"});
+//Umbrella Type
+btnJHandleUmbrella.addEventListener('click', () => {TypeOfProductType = "J HANDLE"});
+btnGolfHandleUmbrella.addEventListener('click', () => {TypeOfProductType = "GOLF HANDLE"});
+btnFoldingUmbrella.addEventListener('click', () => {TypeOfProductType = "FOLDING"});
+//Tumbler Type
+btnTumblerTumbler.addEventListener('click', () => {TypeOfProductType = "TUMBLER"});
+btnTumblerStarbucks.addEventListener('click', () => {TypeOfProductType = "STARBUCKS"});
+btnTumblerKiddieTumbler.addEventListener('click', () => {TypeOfProductType = "KIDDIETUMBLER"});
+btnTumblerKiddieStarbucks.addEventListener('click', () => {TypeOfProductType = "KIDDIESTARBUCKS"});
+//Ref Magnet Type
+btnRefMagnetCard.addEventListener('click', () => {TypeOfProductType = "CARD"});
+btnRefMagnetCircle.addEventListener('click', () => {TypeOfProductType = "CIRCLE"});
+
+/*================================= COLOR TYPRE =================================*/
+//Screen Printing Color
+ScreenPrintColor1.addEventListener('click', () => {ProductColor = "1 Color";});
+ScreenPrintColor2.addEventListener('click', () => {ProductColor = "2 Colors";});
+ScreenPrintColor3.addEventListener('click', () => {ProductColor = "3 Colors";});
+ScreenPrintColor4.addEventListener('click', () => {ProductColor = "4 Colors";});
+ScreenPrintColor5.addEventListener('click', () => {ProductColor = "5 Colors";});
+ScreenPrintColorCMYK.addEventListener('click', () => {ProductColor = "CMYK";});
+//Shirt Color
+btnPlainShirt.addEventListener('click', () => {ProductColor = "WHITE"});
+btnColoredShirt.addEventListener('click', () => {ProductColor = "COLORED"});
+
+//function price input and Calculation
+function RetrievePrice (){
+    fetch("Product.json")
+    .then(response => response.json())
+    .then(data =>
+      {
+        let productName = "";
+        let OrderPrice = 0;
+        let qty = parseInt(quantity.value, 10);
+        if (orderType == "Screen Printing")
+        {
+          const itemorder = data[0].ScreenPrinting.find(
+          product => product.name == ProductSize && product.color == ProductColor && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = orderType + " " + ProductSize + " " + ProductColor;
+          totalprice = OrderPrice * qty;
+        }
+        if (orderType == "Corporate Items")
+        {
+          if (productType == "MUGS" || productType == "TOTE BAGS" || productType == "STRING BAGS")
+          {
+          const itemorder = data[1].CorporateItems.find(
+          product => product.name == productType && product.type == TypeOfProductType && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = productType + " " + TypeOfProductType;
+          totalprice = OrderPrice * qty;
+          }
+          if (productType == "ECO BAGS")
+          {
+          const itemorder = data[1].CorporateItems.find(
+          product => product.name == productType && product.type == ProductSize && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = productType + " " + ProductSize;
+          totalprice = OrderPrice * qty;
+          }       
+          if (productType == "LANYARD")
+          {
+          const itemorder = data[1].CorporateItems.find(
+          product => product.name == productType && product.size == ProductSize && product.type == TypeOfProductType && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = productType + " " + ProductSize + " " + TypeOfProductType;
+          totalprice = OrderPrice * qty;
+          } 
+          if (productType == "UMBRELLA")
+          {
+          const itemorder = data[1].CorporateItems.find(
+          product => product.name == productType && product.type == TypeOfProductType && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = TypeOfProductType + " " + productType;
+          totalprice = OrderPrice * qty;
+          } 
+          if (productType == "TUMBLER")
+          {
+          const itemorder = data[1].CorporateItems.find(
+          product => product.name == productType && product.type == TypeOfProductType && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = TypeOfProductType;
+          totalprice = OrderPrice * qty;
+          } 
+          if (productType == "BUTTON PIN" || productType == "FOLDINGFAN" || productType == "INSERT BALLPEN" || productType == "MOUSE PAD"
+            || productType == "PVCID" || productType == "RETRACTABLEREEL" || productType == "SILICONIDPROTECTOR" )
+          {
+          const itemorder = data[1].CorporateItems.find(
+          product => product.name == productType && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = productType;
+          totalprice = OrderPrice * qty;
+          } 
+          if (productType == "MAGNETIC REF SUBLIMATION")
+          {
+          const itemorder = data[1].CorporateItems.find(
+          product => product.name == productType && product.type == TypeOfProductType && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = productType + " " + TypeOfProductType;
+          totalprice = OrderPrice * qty;
+          } 
+        }
+        if (orderType == "Digital Printing")
+        {
+          const itemorder = data[2].DigitalPrinting.find(
+          product => product.name == productType && product.size == ProductSize && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = productType + " " + ProductSize;
+          totalprice = OrderPrice * qty;
+        }
+        if (orderType == "Items-Shirt")
+        {
+          const itemorder = data[3].Shirt.find(
+          product => product.name  == orderType && product.color == ProductColor && product.type == productType && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = ProductColor + " " + productType;
+          totalprice = OrderPrice * qty;
+        }
+        if (orderType == "Full Sublimation")
+        {
+          const itemorder = data[4].FullSublimation.find(
+          product => product.name == orderType && product.type == productType && qty >= product.min && qty <= product.max
+          );
+          OrderPrice = itemorder.price;
+          productName = productType;
+          totalprice = OrderPrice * qty;
+        }
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td><span class="remove-btn" title="Remove Row">🗑️      </span>${productName}</td>  
+          <td>${qty}</td>
+          <td>₱${OrderPrice.toFixed(2)}</td>
+          <td class="Bold" data-total=${totalprice.toFixed(2)}>₱${totalprice.toFixed(2)}</td>
+        `;
+        orderTableBody.prepend(row);
+        attachRemoveEvents();
+        changetotal();
+        console.log(productName + " " + OrderPrice)
+      })
+};
+//Execute of function
+ScreenPrintColor1.addEventListener('click', () => RetrievePrice());
+ScreenPrintColor2.addEventListener('click', () => RetrievePrice());
+ScreenPrintColor3.addEventListener('click', () => RetrievePrice());
+ScreenPrintColor4.addEventListener('click', () => RetrievePrice());
+ScreenPrintColor5.addEventListener('click', () => RetrievePrice());
+ScreenPrintColorCMYK .addEventListener('click', () => RetrievePrice());
+btnPlainMugs.addEventListener('click', () => RetrievePrice());
+btnInnerColoredMugs.addEventListener('click', () => RetrievePrice());
+btnMagicPlainHandleMugs.addEventListener('click', () => RetrievePrice());
+btnMagicHeartHandleMugs.addEventListener('click', () => RetrievePrice());
+btnTransparentMugs.addEventListener('click', () => RetrievePrice());
+btnGoldMugs.addEventListener('click', () => RetrievePrice());
+btnSilverMugs.addEventListener('click', () => RetrievePrice());
+btnToteCanvas.addEventListener('click', () => RetrievePrice());
+btnToteKatrina.addEventListener('click', () => RetrievePrice());
+btnSmall10X13.addEventListener('click', () => RetrievePrice());
+btnSmall3X10X12.addEventListener('click', () => RetrievePrice());
+btnMedium12X15.addEventListener('click', () => RetrievePrice());
+btnMedium3X13X15.addEventListener('click', () => RetrievePrice());
+btnLarge14X18.addEventListener('click', () => RetrievePrice());
+btnLarge3X14X17.addEventListener('click', () => RetrievePrice());
+btnLanyard1inch.addEventListener('click', () => RetrievePrice());
+btnLanyard1inchNoSiderelease.addEventListener('click', () => RetrievePrice());
+btnLanyard34inch.addEventListener('click', () => RetrievePrice());
+btnLanyard34inchNoSiderelease.addEventListener('click', () => RetrievePrice());
+btnJHandleUmbrella.addEventListener('click', () => RetrievePrice());
+btnGolfHandleUmbrella.addEventListener('click', () => RetrievePrice());
+btnFoldingUmbrella.addEventListener('click', () => RetrievePrice());
+btnTumblerTumbler.addEventListener('click', () => RetrievePrice());
+btnTumblerStarbucks.addEventListener('click', () => RetrievePrice());
+btnTumblerKiddieTumbler.addEventListener('click', () => RetrievePrice());
+btnTumblerKiddieStarbucks.addEventListener('click', () => RetrievePrice());
+btnButtonPin.addEventListener('click', () => RetrievePrice());
+btnFoldingFan.addEventListener('click', () => RetrievePrice());
+btnInsertBallpen.addEventListener('click', () => RetrievePrice());
+btnMousePad.addEventListener('click', () => RetrievePrice());
+btnPVCID.addEventListener('click', () => RetrievePrice());
+btnRefMagnetCard.addEventListener('click', () => RetrievePrice());
+btnRefMagnetCircle.addEventListener('click', () => RetrievePrice());
+btnRetractableReel.addEventListener('click', () => RetrievePrice());
+btnSiliconIdProtector.addEventListener('click', () => RetrievePrice());
+btnFaceMask.addEventListener('click', () => RetrievePrice());
+btnSubLogo.addEventListener('click', () => RetrievePrice());
+btnSubA4.addEventListener('click', () => RetrievePrice());
+btnSubA3.addEventListener('click', () => RetrievePrice());
+btnSub11X36.addEventListener('click', () => RetrievePrice());
+btnSub15X24.addEventListener('click', () => RetrievePrice());
+btnSub24X36.addEventListener('click', () => RetrievePrice());
+btnDTFLogo.addEventListener('click', () => RetrievePrice());
+btnDTFA4.addEventListener('click', () => RetrievePrice());
+btnDTFA3.addEventListener('click', () => RetrievePrice());
+btnDTF11x36.addEventListener('click', () => RetrievePrice());
+btnDTF15x24.addEventListener('click', () => RetrievePrice());
+btnDTF22x36.addEventListener('click', () => RetrievePrice());
+btnPSRoundNeck.addEventListener('click', () => RetrievePrice());
+btnPSPoloShirtLine.addEventListener('click', () => RetrievePrice());
+btnPSPoloShirtGransler.addEventListener('click', () => RetrievePrice());
+btnPSPoloShirt.addEventListener('click', () => RetrievePrice());
+btnPSLongsleeve.addEventListener('click', () => RetrievePrice());
+btnPSDrifitRneck.addEventListener('click', () => RetrievePrice());
+btnPSDrifitPolo.addEventListener('click', () => RetrievePrice());
+btnPSActivdriType.addEventListener('click', () => RetrievePrice());
+btnFSSleeveless.addEventListener('click', () => RetrievePrice());
+btnFSTShirtRNeck.addEventListener('click', () => RetrievePrice());
+btnFSTShirtVNec.addEventListener('click', () => RetrievePrice());
+btnFSLongSleeve.addEventListener('click', () => RetrievePrice());
+btnFSPoloZipper.addEventListener('click', () => RetrievePrice());
+btnFSPoloButton.addEventListener('click', () => RetrievePrice());
+btnFSShorts.addEventListener('click', () => RetrievePrice());
+btnFSHoodiePlain.addEventListener('click', () => RetrievePrice());
+btnFSHoodieZipper.addEventListener('click', () => RetrievePrice());
+btnFSUnixJacket.addEventListener('click', () => RetrievePrice());
+
+  
+btnservices.addEventListener('click', () => {
+  let ChanSub = parseInt(ChangeSubtotal.value.replace("₱", ""), 10);
+  serfee = ChanSub * 0.10;
+  servicefee.value = "₱" + serfee.toFixed(2);
+  changetotal();
+});
+// BronzeBtn.addEventListener('click', () => {
+//   let ChanSub = parseInt(ChangeSubtotal.value.replace("₱", ""), 10);
+//   let ServFee = parseInt(servicefee.value.replace("₱", ""), 10);
+//   SubTotFee = ServFee + ChanSub;
+//   SubTotFeeDis = 0.03 * SubTotFee;
+//   discountpercent.value = "₱" + SubTotFeeDis.toFixed(2);
+//   modal.style.display = "none";
+//   changetotal();
+// });
+// SilverBtn.addEventListener('click', () => {
+//   let ChanSub = parseInt(ChangeSubtotal.value.replace("₱", ""), 10);
+//   let ServFee = parseInt(servicefee.value.replace("₱", ""), 10);
+//   SubTotFee = ServFee + ChanSub;
+//   SubTotFeeDis = 0.05 * SubTotFee;
+//   discountpercent.value = "₱" + SubTotFeeDis.toFixed(2);
+//   modal.style.display = "none";
+//   changetotal();
+// });
+// GoldBtn.addEventListener('click', () => {
+//   let ChanSub = parseInt(ChangeSubtotal.value.replace("₱", ""), 10);
+//   let ServFee = parseInt(servicefee.value.replace("₱", ""), 10);
+//   SubTotFee = ServFee + ChanSub;
+//   SubTotFeeDis = 0.08 * SubTotFee;
+//   discountpercent.value = "₱" + SubTotFeeDis.toFixed(2);
+//   modal.style.display = "none";
+//   changetotal();
+// });
+// PlatinumBtn.addEventListener('click', () => {
+//   let ChanSub = parseInt(ChangeSubtotal.value.replace("₱", ""), 10);
+//   let ServFee = parseInt(servicefee.value.replace("₱", ""), 10);
+//   SubTotFee = ServFee + ChanSub;
+//   SubTotFeeDis = 0.10 * SubTotFee;
+//   discountpercent.value = "₱" + SubTotFeeDis.toFixed(2);
+//   modal.style.display = "none";
+//   changetotal();
+// });
+btnPercentage.addEventListener('click', () => {
+  let chansub = parseFloat(ChangeSubtotal.value.replace("₱", ""), 10);
+  let serf = parseFloat(servicefee.value.replace("₱", ""), 10);
+  let disper = parseFloat(discountpercent.value.replace("₱", ""), 10);
+  let totalcsd = chansub + serf - disper;
+  SubTotFeeDisTax = totalcsd * 0.03;
+  taxpercentage.value = "₱" + SubTotFeeDisTax.toFixed(2);
+changetotal();
+});
+function changetotal() {
+  const xtable = document.getElementById("OrderItem");
+  let subtotalprice = 0;
+  for (let i = 1; i < xtable.rows.length; i++){
+  subtotalprice += parseFloat(xtable.rows[i].cells[3].dataset.total, 10);
+  }
+  ChangeSubtotal.value = "₱" + subtotalprice.toFixed(2);
+  let chansub = parseFloat(ChangeSubtotal.value.replace("₱", ""), 10);
+  servicefee.value = "₱" + (chansub * 0.10).toFixed(2);
+  let serf = parseFloat(servicefee.value.replace("₱", ""), 10);
+  let disper = parseFloat(discountpercent.value.replace("₱", ""), 10);
+  let addchansubserfee = chansub + serf;
+  let minustotal = addchansubserfee - disper;
+  if (taxpercentage.value.replace("₱", "") != 0.00){
+    taxpercentage.value = "₱" + (minustotal * 0.03).toFixed(2);
+  }
+  let txper = parseFloat(taxpercentage.value.replace("₱", ""), 10);
+  let overalltotal = minustotal + txper;
+  overTotal.value = "₱" + overalltotal.toFixed(2);
+
+  console.log(overalltotal);
+}
+
+
+
+/*======================MODAL==================*/
+    const discountBtn = document.getElementById("btndiscount");
+    const modal = document.getElementById("choices");
+
+    // Show modal when Discount button is clicked
+    Submit.addEventListener("click", function() {
+        modal.style.display = "flex";
+    });
+
+    // Hide modal when clicking outside the modal box
+    window.addEventListener("click", function(event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    });
+
